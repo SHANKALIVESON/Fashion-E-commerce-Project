@@ -1,6 +1,3 @@
-import React, { useState } from 'react';
-import './App.css';
-
 const PRODUCTS = [
   { id: 1, name: 'Classic White Tee',      price: 25,  category: 'Tops',        tag: 'Bestseller', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80&fit=crop' },
   { id: 2, name: 'Striped Linen Shirt',    price: 45,  category: 'Tops',        tag: 'New',        image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80&fit=crop' },
@@ -16,14 +13,14 @@ const PRODUCTS = [
 const CATEGORIES = ['All', 'Tops', 'Dresses', 'Outerwear', 'Bottoms', 'Footwear', 'Accessories'];
 
 function App() {
-  const [cart, setCart]           = useState([]);
-  const [ckCart, setCkCart]       = useState([]);
-  const [activeCat, setActiveCat] = useState('All');
-  const [cartOpen, setCartOpen]   = useState(false);
-  const [step, setStep]           = useState(0); // 0=none 1=review 2=shipping 3=payment 4=confirm
-  const [orderRef]                = useState(() => `SHK-${Math.floor(100000 + Math.random() * 900000)}`);
-  const [ship, setShip]           = useState({ fn:'', ln:'', email:'', addr:'', city:'', zip:'', country:'' });
-  const [pay, setPay]             = useState({ name:'', card:'', exp:'', cvv:'' });
+  const [cart, setCart]           = React.useState([]);
+  const [ckCart, setCkCart]       = React.useState([]);
+  const [activeCat, setActiveCat] = React.useState('All');
+  const [cartOpen, setCartOpen]   = React.useState(false);
+  const [step, setStep]           = React.useState(0); // 0=none 1=review 2=shipping 3=payment 4=confirm
+  const [orderRef]                = React.useState(() => `SHK-${Math.floor(100000 + Math.random() * 900000)}`);
+  const [ship, setShip]           = React.useState({ fn:'', ln:'', email:'', addr:'', city:'', zip:'', country:'' });
+  const [pay, setPay]             = React.useState({ name:'', card:'', exp:'', cvv:'' });
 
   const products  = activeCat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCat);
   const cartCount = cart.reduce((a, i) => a + i.quantity, 0);
@@ -54,7 +51,7 @@ function App() {
     <>
       {/* ── NAV ── */}
       <nav className="nav">
-        <div className="nav-logo" onClick={goShop}>SHANKA'S</div>
+        <div className="nav-logo" onClick={goShop}>SHANKA'S COUTURE</div>
         <ul className="nav-links">
           {CATEGORIES.filter(c => c !== 'All').map(c => (
             <li key={c}><a onClick={() => navTo(c)}>{c}</a></li>
@@ -67,9 +64,9 @@ function App() {
 
       {/* ── HERO ── */}
       <section className="hero">
-        <span className="hero-ghost">SHANKA</span>
+        <span className="hero-ghost">SHANKA'S COUTURE</span>
         <div className="hero-c">
-          <p className="hero-eye">New Collection · 2025</p>
+          <p className="hero-eye">New Collection · 2026</p>
           <h1 className="hero-h1">DRESS<br />YOUR<br />TRUTH</h1>
           <p className="hero-sub">Curated pieces for every mood, every moment. Premium wardrobe essentials with an edge.</p>
           <button className="hero-cta" onClick={goShop}>Shop Now →</button>
@@ -120,7 +117,7 @@ function App() {
       {/* ── FOOTER ── */}
       <footer className="footer">
         <div>
-          <span className="f-logo">SHANKA'S</span>
+          <span className="f-logo">SHANKA'S COUTURE</span>
           <p className="f-tag">Premium fashion for every body.<br />Curated with care, shipped with love.</p>
         </div>
         <div className="f-col">
@@ -132,7 +129,7 @@ function App() {
           <ul>{['Size Guide','Shipping','Returns','Contact'].map(l => <li key={l}><a>{l}</a></li>)}</ul>
         </div>
       </footer>
-      <div className="fbar">© 2025 Shanka's Store. All rights reserved.</div>
+      <div className="fbar">© 2026 Shanka's Couture. Built by Tele, All rights reserved.</div>
 
       {/* ── CART SIDEBAR ── */}
       {cartOpen && (
@@ -294,4 +291,6 @@ function App() {
   );
 }
 
-export default App;
+// Global invocation to render into the DOM element without Webpack/Vite build steps
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
